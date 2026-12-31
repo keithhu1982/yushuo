@@ -6,8 +6,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows | `yushuo-win.zip` | 20,418,306 字节 | `4c6a8912fd89bcbaa01a03134990dae5175e29b5639cd04d5ce48390e32775f6` |
-| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,964,488 字节 | `479e1e8918bf979ccc8f1a0a264cd1c74756ff2287c22050fff2affece6cc1c4` |
+| Windows | `yushuo-win.zip` | 20,418,829 字节 | `1cdefe8c705170e3f461ede41425fb53f2416fc6d7302f50a7adec265a1a358e` |
+| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,964,517 字节 | `ad4c323a56a1167ec7be6dad7544f6ce508a7e7669f3cb547fc05d01a36c2532` |
 
 ### 主要更新
 
@@ -16,6 +16,7 @@
 - **「日历视图」独立成页 + 右侧紧凑日程列**：保留全部七种日历视图与悬浮胶囊，右侧新增可收起/展开的紧凑「日程」列（支持「近期 / 当日 / 全部」、保留已完成项、直接打勾完成及悬停删除）。「待办清单」与「已完成」改为全宽显示。
 - **静默/免打扰群未读数修复**：取消用 `SessionTable.unread_count` 做 `min()` 上限截断，改为统计 `max(已读时间戳, 我方最新回复时间)` 之后的真实非系统来信条数（Windows 端位于本机插件 `todos_hub.py`，不改变发行包二进制；Mac 端内置于 `home.js` / `agenda.js`）。
 - **切页性能与丝滑过渡**：Windows 端 17 个内置页面 JS 模块改为固定版本戳缓存，启动空闲队列全量 `modulepreload` 并叠加悬停预热，HTML/CSS/JS 并行加载，重复切页 0ms 网络请求；待办页增加按账号内存快照秒开。双端统一为仅主内容区柔和淡入微移过渡，左侧栏固定不动，兼容「减少动态效果」。
+- **隐私审计与跨电脑兼容性修订**：全量扫描仓库与双端包确认零聊天记录、零密钥、零个人库文件；修复 Windows `agy.cmd` 未过滤 `WindowsApps\python.exe` 占位符的问题并移除 `agy.cmd`/`启动鱼说.cmd` 对 `Python314` 的硬编码；移除 Mac 两处 `Info.plist` 中写死的 `/Users/apple/Library/Developer/CommandLineTools` 路径。
 
 ### 验证范围
 

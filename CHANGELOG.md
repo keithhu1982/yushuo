@@ -19,9 +19,14 @@
 - Windows 端所有 17 个内置页面 JS 模块改为固定版本戳 `UI_VERSION` 缓存（插件页保留 `Date.now()`），启动空闲队列全量 `modulepreload` 预缓冲并叠加悬停/聚焦预热，HTML、CSS、JS 三者并行加载，二次切页 0ms 网络请求；待办与日程页增加按账号内存快照秒开（后台静默刷新）。
 - 双端切页动画改为仅主内容区柔和淡入微移（`cubic-bezier(0.22, 1, 0.36, 1)`），左侧栏固定不动且无抖动；待办页内四个板块切换同步补充柔和过渡动画，兼容「减少动态效果」设置。
 
+### 隐私审计与跨电脑兼容性修订
+- 核查仓库全量提交历史与双端压缩包：零聊天记录、零真实 `wxid`/手机号、零 API 密钥、零个人数据库文件（`cases_store.json` / `todos_store.json` / `Workspace.json`）。
+- Windows：修复 `siwx-backend/agy.cmd` 未过滤 Microsoft Store 占位符（`WindowsApps\python.exe`）导致在其他电脑上跳过 `py -3` 并误报找不到 Python 的问题；`启动鱼说.cmd` 与 `agy.cmd` 均移除写死的 `Python314` 路径，改为通用检测 `py.exe -3`、PATH 中真实 `python.exe`（排除 `WindowsApps`）及 `%LOCALAPPDATA%\Programs\Python\Python3*\python.exe`（要求 Python 3.10+）。
+- macOS：移除两处 `Info.plist` 中写死的本机私人路径（`/Users/apple/Library/Developer/CommandLineTools`），让其他 Mac 电脑自动解析本机 Command Line Tools 与 `git`。
+
 ### 校验结果
-- Windows：`yushuo-win.zip` 20,418,306 字节，415 个文件，143 个二进制未改动；`tests/browser.cjs` 全套通过，无头 Chrome 验证 17/17 `modulepreload`、重复切页 0 次资源请求。
-- macOS：`yushuo-mac.zip` 47,964,488 字节，4,189 个条目，CRC 全过；20/20 符号链接、243/243 可执行权限位及 3,769 个受保护文件未改动；双处 `Info.plist` 为 `3.4.0` / `2026123102`；`verify_mac34.cjs` 全项通过。
+- Windows：`yushuo-win.zip` 20,418,829 字节，415 个文件，143 个二进制未改动；`agy.cmd --help` 退出码 0；`tests/browser.cjs` 全套通过，无头 Chrome 验证 17/17 `modulepreload`、重复切页 0 次资源请求。
+- macOS：`yushuo-mac.zip` 47,964,517 字节，4,189 个条目，CRC 全过；20/20 符号链接、243/243 可执行权限位及 3,769 个受保护文件未改动；双处 `Info.plist` XML 合法且无私人路径；`verify_mac34.cjs` 全项通过。
 
 ## 2026-12-31 · macOS `3.3.0`（构建号 `2026123012`）
 

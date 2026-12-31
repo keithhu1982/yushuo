@@ -10,8 +10,8 @@
 
 | 平台 | 文件 | 大小 | 构建号 | SHA-256 |
 | --- | --- | ---: | --- | --- |
-| Windows | `yushuo-win.zip` | 20,418,306 字节 | `v3.4` / `2026123102` | `4c6a8912fd89bcbaa01a03134990dae5175e29b5639cd04d5ce48390e32775f6` |
-| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,964,488 字节 | `3.4.0` / `2026123102` | `479e1e8918bf979ccc8f1a0a264cd1c74756ff2287c22050fff2affece6cc1c4` |
+| Windows | `yushuo-win.zip` | 20,418,829 字节 | `v3.4` / `2026123102` | `1cdefe8c705170e3f461ede41425fb53f2416fc6d7302f50a7adec265a1a358e` |
+| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,964,517 字节 | `3.4.0` / `2026123102` | `ad4c323a56a1167ec7be6dad7544f6ce508a7e7669f3cb547fc05d01a36c2532` |
 
 ## 当前功能进度
 
