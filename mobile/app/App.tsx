@@ -16,7 +16,8 @@ import {
   Settings2,
 } from "lucide-react-native";
 import { modes, palette, tabs, type Mode } from "./src/theme";
-import { Theme, Label, layout, Page, Card } from "./src/ui";
+import { Theme, Label, layout } from "./src/ui";
+import { WatchScreen } from "./src/watch/Watch";
 import { Settings } from "./src/Settings";
 import { Cases } from "./src/cases/Cases";
 import { Calendar } from "./src/calendar/Calendar";
@@ -43,7 +44,7 @@ export default function App() {
       Alert.alert("主题仅本次生效", "本机存储不可用");
     }
   }
-  const Icon = icons[tab];
+
   return (
     <SafeAreaProvider>
       <Theme.Provider value={c}>
@@ -80,13 +81,7 @@ export default function App() {
             ) : tab === 3 ? (
               <Settings mode={mode} change={change} />
             ) : (
-              <Page>
-                <Card>
-                  <Icon color={c.green} size={32} />
-                  <Label style={layout.heading}>{tabs[tab]}</Label>
-                  <Label muted>暂无数据</Label>
-                </Card>
-              </Page>
+              <WatchScreen />
             )}
             <View
               style={{

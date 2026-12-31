@@ -55,11 +55,13 @@ export function useStore<T>(
   key: string,
   initial: () => T,
   valid: (x: unknown) => x is T,
+  migrate: (x: unknown) => unknown = (x) => x,
 ) {
   const [{ value, error }, set] = useState<{ value: T; error: boolean }>(() => {
     try {
       const raw = read(key);
-      const value: unknown = raw === null ? initial() : JSON.parse(raw);
+      const value: unknown =
+        raw === null ? initial() : migrate(JSON.parse(raw));
       if (valid(value)) return { value, error: false };
     } catch {}
     return { value: initial(), error: true };
