@@ -1,4 +1,5 @@
 import React from "react";
+import { SyncPanel } from "./sync/SyncPanel";
 import { AiSettings } from "./ai/Recognition";
 import { SoundSetting } from "./calendar/Calendar";
 import { modes, type Mode } from "./theme";
@@ -18,6 +19,7 @@ export function Settings({
         <Choices items={modes} value={mode} onChange={change} />
         <SoundSetting />
       </Card>
+      <SyncPanel />
       <AiSettings />
       <Card>
         <Label style={layout.heading}>关于鱼说</Label>
