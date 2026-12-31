@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "鱼说",
+    "slug": "yushuo-mobile",
+    "version": "1.0.0",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yushuo.companion"
+    },
+    "android": {
+      "package": "com.yushuo.companion",
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-sqlite"
+    ]
+  }
+}
