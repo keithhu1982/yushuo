@@ -84,6 +84,15 @@
    ```
 3. 使用前在实机核对权限、保存/取消、打印/PDF 导出、真实微信读取与各 AI 账户调用。
 
+## 移动端协作（PR 任务书）
+
+移动端定位为只读「鱼说移动工作台（Companion App）」，不读取微信私有沙盒，与桌面端通过 `cases_store.json` 与 `yushuo-sync-1` 互通。欢迎按拆好的小任务认领提 PR：
+
+- 产品边界与技术栈：[mobile/SPEC.md](./mobile/SPEC.md)
+- 三端数据契约（对齐 `cases_core.js`）：[mobile/DATA_CONTRACT.md](./mobile/DATA_CONTRACT.md)
+- 协作者与 AI 开发规范：[mobile/AGENTS.md](./mobile/AGENTS.md)
+- **PR 1 – PR 8 任务清单**：[mobile/PR_ROADMAP.md](./mobile/PR_ROADMAP.md)
+
 ## 更新日志与已知边界
 
 详细变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
