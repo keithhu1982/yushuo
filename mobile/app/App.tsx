@@ -18,6 +18,7 @@ import {
 import { modes, palette, tabs, type Mode } from "./src/theme";
 import { Theme, Label, layout, Page, Card } from "./src/ui";
 import { Settings } from "./src/Settings";
+import { Cases } from "./src/cases/Cases";
 import { read, save } from "./src/kv";
 
 const icons = [AudioLines, CalendarDays, FolderOpen, Settings2];
@@ -71,7 +72,9 @@ export default function App() {
               <AudioLines color={c.green} size={21} />
               <Label style={{ color: c.green, fontWeight: "700" }}>鱼说</Label>
             </View>
-            {tab === 3 ? (
+            {tab === 2 ? (
+              <Cases />
+            ) : tab === 3 ? (
               <Settings mode={mode} change={change} />
             ) : (
               <Page>
