@@ -6,8 +6,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows | `yushuo-win.zip` | 20,418,829 字节 | `1cdefe8c705170e3f461ede41425fb53f2416fc6d7302f50a7adec265a1a358e` |
-| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,964,517 字节 | `ad4c323a56a1167ec7be6dad7544f6ce508a7e7669f3cb547fc05d01a36c2532` |
+| Windows | `yushuo-win.zip` | 20,419,292 字节 | `447abca3a42c4d7ea11f0e5d8acd4435ef89ff39fc31569056451c075e018b02` |
+| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,965,250 字节 | `a8fc6af6571ba37fff73b480f55524e5eb1736c82d538ea93abda6e9a62241b5` |
 
 ### 主要更新
 

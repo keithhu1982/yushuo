@@ -25,8 +25,8 @@
 - macOS：移除两处 `Info.plist` 中写死的本机私人路径（`/Users/apple/Library/Developer/CommandLineTools`），让其他 Mac 电脑自动解析本机 Command Line Tools 与 `git`。
 
 ### 校验结果
-- Windows：`yushuo-win.zip` 20,418,829 字节，415 个文件，143 个二进制未改动；`agy.cmd --help` 退出码 0；`tests/browser.cjs` 全套通过，无头 Chrome 验证 17/17 `modulepreload`、重复切页 0 次资源请求。
-- macOS：`yushuo-mac.zip` 47,964,517 字节，4,189 个条目，CRC 全过；20/20 符号链接、243/243 可执行权限位及 3,769 个受保护文件未改动；双处 `Info.plist` XML 合法且无私人路径；`verify_mac34.cjs` 全项通过。
+- Windows：`yushuo-win.zip` 20,419,292 字节，415 个文件，143 个二进制未改动；`agy.cmd --help` 退出码 0；`tests/browser.cjs` 全套通过，无头 Chrome 验证 17/17 `modulepreload`、重复切页 0 次资源请求。
+- macOS：`yushuo-mac.zip` 47,965,250 字节，4,189 个条目，CRC 全过；20/20 符号链接、243/243 可执行权限位及 3,769 个受保护文件未改动；双处 `Info.plist` XML 合法且无私人路径；`verify_mac34.cjs` 全项通过。
 
 ## 2026-12-31 · macOS `3.3.0`（构建号 `2026123012`）
 
