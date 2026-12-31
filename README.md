@@ -1,8 +1,60 @@
 # 鱼说（Windows / macOS）
 
-面向法律实务与日常高频沟通场景的桌面工作台，支持 Windows 与 macOS（Apple Silicon）双端，当前版本为 **v3.4**（构建号 `2026123102`，Mac 短版本 `3.4.0`）。
+面向法律实务与日常高频沟通场景的本机桌面工作台，支持 Windows 与 macOS（Apple Silicon），当前版本为 **v3.4**（构建号 `2026123102`，Mac 短版本 `3.4.0`）。
 
 本仓库发布可下载的双端压缩包与版本更新记录，不含任何个人聊天记录、案件库数据或 API 密钥。
+
+---
+
+## 30 秒了解
+
+日常办案与高频沟通的信息散在三处：**微信消息**（交办事项与客户材料）、**日程待办**（开庭与各项期限）、**案件台账与卷宗**（阶段、收款、诉讼费、利息与归档目录）。鱼说把它们接到一个本机只读工作台里，聊天记录只读不发，案件库通过 `cases_store.json` 在 Windows 与 Mac 之间直接互通。
+
+---
+
+## 三块核心能力
+
+### 监听与总结
+
+围绕「先过滤噪音，再按对象集中看摘要」组织：
+
+`监听对象 → 真实未读判定 → 分对象总结 → 桌面提醒`
+
+- **监听对象独立成页**：左侧管理会话、巡检频率与弹窗阈值，右侧按每个监听对象独立分组展示总结（默认按最新更新时间倒序排列，组内总结同样倒序）。
+- **免打扰/静默群不漏算**：按已读时间戳与我方最新回复时间之后的真实非系统来信计数，避免被微信 `SessionTable.unread_count` 压成 `1` 或 `0`。
+- **随手整理**：每个总结分组可点击收起/展开（记忆状态，支持全部收起/展开），按住标题栏或 `⠿` 手柄可自由拖动排序（正文仍可正常选中复制，支持一键恢复按时间排），并可一键清空该对象的全部总结。
+
+### 待办与日程
+
+- **日历视图独立成页**：保留年、月、周、日、日程、多日、多周七种视图与底部悬浮切换胶囊；右侧配有可收起/展开的紧凑「日程」列（支持「近期 / 当日 / 全部」切换）。
+- **待办清单与已完成**：AI 从监听消息中提炼候选待办与日程，人工确认后入库；已完成项在日历视图和日程列里继续保留显示，从待办打勾完成时触发彩带与可静音提示音。
+
+### 案件中心（双端 `cases_store.json` 互通）
+
+以纯前端独立模块实现，不依赖外部 CDN：
+
+`拖入文书 → AI 识别 → 人工核对确认 → 归档入案`
+
+- **案件链与台账**：支持 7 种案件类型与 19 种诉讼阶段，追溯一审、二审、再审与执行关系。
+- **文书识别**：自动跟随当前总领 AI，浏览器纯 JS 读取 TXT、MD、CSV、JSON、DOCX、Word 97–2003 `.doc`（OLE2）和电子版 PDF 正文；离线 `pdf.js` 将扫描件 PDF 前 1 至 10 页（默认前 3 页，最长边 1600 像素 JPEG）交给所选视觉接口识别，不调用本地系统 OCR。
+- **算账与期限**：内置收款跟踪冲抵、重要日期与 `.ics` 导出（可单向同步至日程）、财产案件诉讼费分档估算与减半提示、以及基于 15 个历史节点的 LPR 分段计息（含起不含止、支持部分还款与导入利率 JSON）。
+- **卷宗归档**：编辑卷内目录与页数，支持 A4 封面/目录打印与离线 `pdf-lib` 合并 PDF。
+
+---
+
+## 它平时做什么
+
+| 触发时机 / 入口 | 模块 | 做什么 |
+| --- | --- | --- |
+| 定时巡检 / 立即扫描 | 监听对象 | 检查真实非系统未读消息，达到阈值后调用当前总领 AI 生成摘要并提炼待确认待办 |
+| 达到未读阈值 | 桌面提醒 | Windows 右上角弹出独立提醒卡片，5 分钟（可调）背景变淡，点击即关；Mac 版支持桌面浮窗提醒 |
+| 随时打开 | 日历视图 | 在 7 种视图与右侧紧凑日程列之间切换，查看今日、近期或全部安排，原地打勾或编辑 |
+| 拖入起诉状/判决书/传票 | 案件中心 | 自动提取正文或渲染扫描页交总领 AI 识别，弹出核对框逐项勾选期限，点击确认后写入 `cases_store.json` |
+| 选中多个会话 | 智能总结 | 按时段汇总多个会话（每会话最多读取 50,000 条，字数不限），支持预览、复制与导出 |
+| 年度回顾 | 统计与年报 | 按本地日历年合并同日消息，绘制热力图并区分「我的活跃天数」「全站最长连续」与「与 TA 连聊/互动」 |
+| 一处切换 | 总领 AI | 在「AI」页切换一次引擎或模型，监听总结、文书识别、智能总结与群聊日报同步生效；API Key 仅存页面内存 |
+
+---
 
 ## 下载与校验
 
@@ -13,52 +65,48 @@
 | Windows | `yushuo-win.zip` | 20,419,754 字节 | `v3.4` / `2026123102` | `d7d0ceba3c409e6dc0db8175a9427e0188169be8d5429c6b966422e905aabbde` |
 | macOS (Apple Silicon) | `yushuo-mac.zip` | 47,965,779 字节 | `3.4.0` / `2026123102` | `f20e7b3864488f9730a5f1d573445b79fb39cf7d03f1147047608a8f8f513aaf` |
 
-## 主要功能
-
-- **只读微信记录查看与导出**：读取本机微信记录，支持会话浏览、检索、收藏/朋友圈与导出，不做发送消息或自动回复等写操作。
-- **监听对象与总结**：独立的「监听对象」页，左侧管理会话与提醒阈值，右侧按对象分组展示总结（默认按最新更新时间倒序排列，支持折叠、拖拽排序、恢复按时间排及一键清空该对象总结）；针对免打扰/静默群，按已读时间戳与我方最新回复时间之后的真实非系统来信计数。
-- **待办与日程**：独立的「日历视图」页包含年/月/周/日/日程/多日/多周七种视图，右侧配有可收起的紧凑日程列（支持近期/当日/全部切换、保留已完成项、完成彩带与可静音提示音）。「待办清单」与「已完成」全宽展示。
-- **案件中心（双端 `cases_store.json` 互通）**：覆盖案件链（19 种诉讼阶段、7 种案件类型）、重要日期（`.ics` 导出与单向同步日程）、收款跟踪（按案先到期冲抵）、诉讼费核对（财产案件分档估算与减半提示）、LPR 分段计息（内置 15 个历史节点，支持部分还款与导入利率 JSON），以及卷内目录、A4 封面/目录打印和离线合并 PDF。
-- **文书识别与归档**：跟随当前总领 AI，纯 JS 本地提取 TXT、MD、CSV、JSON、DOCX、Word 97–2003 `.doc`（OLE2）与电子版 PDF 正文；离线渲染扫描件 PDF 前 1 至 10 页（默认前 3 页，最长边 1600 像素 JPEG），不调用本地系统 OCR。归档前须人工核对确认，API Key 仅存页面内存。
-- **多选会话分析与年报统计**：支持多选会话并按时段分析（每会话最多读取 50,000 条，字数不限；超过 60,000 字仅省略预览中段，发送、复制与导出保留全文）；统计与年报按本地日历年过滤并先合并同日消息，区分「我的活跃天数」「全站最长连续」与「与 TA 连聊/互动」。
-- **全 AI 账户兼容**：支持 Antigravity、Codex、DeepSeek / DeepSeek Harness、豆包（火山方舟 Ark）、智谱 GLM-4V、通义千问 VL、OpenAI、Ollama 及自定义 OpenAI 兼容接口。
-
-## 出处、文件对照与开源致谢
-
-完整的逐文件对照表、上游提交号、本地改动与许可说明见 **[ATTRIBUTION.md](./ATTRIBUTION.md)**。核心出处汇总如下：
-
-| 鱼说部分 | 参考 / 集成来源 | 关键对应文件 / 组件 | 许可与方式 |
-| --- | --- | --- | --- |
-| Windows 底层后端与原始界面壳 | [`245678000000/stories-in-wx`](https://github.com/245678000000/stories-in-wx) `v5.13.1`（免责声明另引 [`ImUpXuu/SIWX`](https://github.com/ImUpXuu/SIWX)） | `siwx-backend.exe`、`ui/app.js`、`ui/pages/{chat,contacts,sns,fav,stats,daily,export,...}` | 基线集成，143 个二进制未改动 |
-| macOS 取密钥钩子与只读微信组件 | [`wang2032/wechat-macos-reverse`](https://github.com/wang2032/wechat-macos-reverse)（提交 `2dd6f89...`） | `tools/wxhook_dylib.c` → `wxhook.dylib`、`wxq`、`wxdec`、`src/wxr/{config,core,wx,zstd}.py`、`pipeline/{export,build_export}.py` | MIT；仅裁剪集成只读链路，不含任何写操作 |
-| 「案件中心」办案模型与流程设计 | [`Lawyer-ray/FachuanHybridSystem`](https://github.com/Lawyer-ray/FachuanHybridSystem)（法穿SI Copilot） | `cases_core.js` / `cases.js` / `cases_calendar.js` / `cases_pdf_merge.js` / `cases_doc_ai.js` ↔ `case_chain_service.py`、`stage_tree.py`、`litigation_fee_calculator_service.py`、`interest_calculator.py`、`rate_service.py`、`contract_payment_service.py`、`case_material_archive_service.py`、`court_sms_document_intake.py` | MIT + 附加限制条款（Source-Available）；仅参考业务思路，纯前端独立重写，未拷贝源码或私有数据 |
-| 诉讼费分档与减半规则 | [《诉讼费用交纳办法》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1555)（LawID=1555，第 13–18 条） | `cases_core.js`（`calcCourtFee`） | 官方行政法规 |
-| LPR 历史报价（15 节点） | [中国银行 LPR 历史报价](https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html) | `cases_core.js`（`LPR_HISTORY`、`calcLprSegments`） | 公开历史报价（2019-08-20 至 2025-05-20） |
-| 离线 PDF 合并 / 渲染与解析 | `pdf-lib 1.17.1`、`pdf.js 4.10.38` | `vendor/pdf-lib.min.js`、`vendor/pdf.min.js`、`vendor/pdf.worker.min.js` | MIT / Apache-2.0（许可证随包） |
-
 ## 使用方法
 
 ### Windows
 
 1. 完整解压 `yushuo-win.zip`，保留同目录的 `siwx-backend` 文件夹。
-2. 双击 `启动鱼说.cmd` 打开（仅在当前进程挂载局部 `agy.cmd` 桥接，并在本机装有 Python 3.10+ 时自动管理视觉 CORS 代理 `18801`–`18810`，不修改系统或用户 `PATH`）。
-3. 案件数据可通过 `cases_store.json` 导入导出或与 Mac 版互换。
+2. 双击 `启动鱼说.cmd` 打开（自动挂载局部 `agy.cmd` 桥接，并在本机装有 Python 3.10+ 时自动管理视觉 CORS 代理 `18801`–`18810`，不修改系统或用户 `PATH`）。
+3. 案件数据可通过 `cases_store.json` 导入导出，与 Mac 版互换。
 
 ### macOS（Apple Silicon）
 
-本包已同步源码、界面资源和两处 `Info.plist`，保留全部 20 个符号链接与 243 个可执行权限位；包内 `鱼说.app` 预编译二进制仍来自 2.7，改动资源后原签名可能失效。完整启用新版保存回执、原生 PDF 导出与 A4 打印，请在 Apple Silicon Mac 上：
+本包已同步源码、界面资源与两处 `Info.plist`，保留全部 20 个符号链接与 243 个可执行权限位；包内 `鱼说.app` 预编译二进制仍来自 2.7，改动资源后原签名可能失效。完整启用新版保存回执、原生 PDF 导出与 A4 打印，请在 Apple Silicon Mac 上：
 
 1. 备份原有数据后解压 `yushuo-mac.zip`。
 2. 确认已安装 Xcode 命令行工具，进入 `Yushuo-Source` 执行：
    ```bash
    ./build.command
    ```
-3. 使用前核对实机权限、文件保存/取消、打印/PDF 导出、真实微信读取与各 AI 账户调用。
+3. 使用前在实机核对权限、保存/取消、打印/PDF 导出、真实微信读取与各 AI 账户调用。
 
 ## 更新日志与已知边界
 
-详细改动记录见 [CHANGELOG.md](./CHANGELOG.md)。
+详细变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-- API Key 均仅存当前页面内存，离开页面、刷新、收起面板或改动服务地址时清空。
+- API Key 仅存当前页面内存，离开页面、刷新、收起面板或改动服务地址时清空。
 - 自动化测试基于合成数据和模拟接口完成；真实账号云端识别效果、Mac 原生编译签名、多屏缩放及提示音观感需实机确认。
 - Antigravity 与 DeepSeek Harness 在 Mac 端目前通过兼容端点接入，未做原生 CLI 附件调用。
+
+---
+
+## 致谢
+
+鱼说建立在开源社区已有成果之上。感谢以下项目作者、维护者与公开数据提供方，使本项目能够在此基础上完成面向法律实务与高频沟通场景的整合与适配。
+
+| 作者或团队 | 项目 / 来源 | 本项目使用或参考的内容 |
+| --- | --- | --- |
+| **StoriesInWX / SIWX 团队**及贡献者 | [`245678000000/stories-in-wx`](https://github.com/245678000000/stories-in-wx)（免责声明另引 [`ImUpXuu/SIWX`](https://github.com/ImUpXuu/SIWX)） | Windows 端底层基线（`v5.13.1`），提供只读微信数据读取、解密与导出后端及原始界面壳；鱼说在此基础上重构监听/日历交互、切页缓存并接入案件中心。 |
+| **Joey (`wang2032`)** 及贡献者 | [`wang2032/wechat-macos-reverse`](https://github.com/wang2032/wechat-macos-reverse) | macOS 端随包微信只读组件与取密钥钩子（`wxhook.dylib`、`wxq`、`wxdec`、`wxr` 核心，上游提交 `2dd6f89...`）。按 MIT 许可仅裁剪集成只读链路，未包含发送或自动回复等写操作；本地改动见包内 `Yushuo-Source/wechat/README.md`。 |
+| **法穿团队（`Lawyer-ray` / HuangSong）** | [`FachuanHybridSystem`](https://github.com/Lawyer-ray/FachuanHybridSystem) | 「案件中心」的业务模型与办案流程参考来源（19 种诉讼阶段、案件链追溯、收款冲抵、诉讼费核对、LPR 分段计息、重要日期、卷内目录/合并 PDF 与文书人工核对归档思路）。具体逐文件对照见 [归属声明](./ATTRIBUTION.md)。该项目适用 MIT + 附加限制条款（Source-Available），鱼说纯前端独立重写，未拷贝源码或私有数据。 |
+| **国家行政法规库** | [《诉讼费用交纳办法》（LawID=1555）](https://xzfg.moj.gov.cn/front/law/detail?LawID=1555) | 诉讼费核对模块依据第 13 至 18 条列示财产案件受理费、保全费（上限 5,000 元）、执行费分档及减半提示规则。 |
+| **中国银行** | [LPR 历史报价](https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html) | 内置 2019-08-20 至 2025-05-20 共 15 个 LPR 变动节点（1 年期与 5 年期以上），支持导入后续 JSON 节点。 |
+| **Hopding 及 `pdf-lib` 贡献者** | [`pdf-lib` `1.17.1`](https://github.com/Hopding/pdf-lib) | 双端本地离线合并 PDF 与页数统计。按 MIT 许可随包提供，许可证见 `vendor/pdf-lib-LICENSE.md`。 |
+| **Mozilla `pdf.js` 团队**及贡献者 | [`pdf.js` `4.10.38`](https://github.com/mozilla/pdf.js) | 浏览器端电子版 PDF 正文提取与扫描件 PDF 渲染为压缩 JPEG。按 Apache-2.0 许可随包提供，许可证见 `vendor/pdfjs-LICENSE.txt`。 |
+| **Vue、Flask / Pallets、zstd 等开源团队** | 各自上游项目 | 提供 Windows 前端渲染框架、后端服务与数据解压能力，分别遵循随包附带的各自开源许可。 |
+
+感谢所有上游作者、维护者和贡献者。使用或二次分发本项目时，请一并保留相关版权声明、许可证和来源说明。完整逐文件对照见 [ATTRIBUTION.md](./ATTRIBUTION.md)。
