@@ -14,7 +14,9 @@
       "allowBackup": false
     },
     "plugins": [
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-notifications",
+      ["expo-audio", {"microphonePermission": false, "recordAudioAndroid": false}]
     ]
   }
 }

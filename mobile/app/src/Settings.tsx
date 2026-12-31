@@ -1,4 +1,5 @@
 import React from "react";
+import { SoundSetting } from "./calendar/Calendar";
 import { modes, type Mode } from "./theme";
 import { Page, Card, Choices, Label, layout } from "./ui";
 
@@ -14,6 +15,7 @@ export function Settings({
       <Card>
         <Label style={layout.heading}>外观</Label>
         <Choices items={modes} value={mode} onChange={change} />
+        <SoundSetting />
       </Card>
       <Card>
         <Label style={layout.heading}>关于鱼说</Label>
