@@ -103,10 +103,5 @@
 | **StoriesInWX / SIWX 团队**及贡献者 | [`245678000000/stories-in-wx`](https://github.com/245678000000/stories-in-wx)（免责声明另引 [`ImUpXuu/SIWX`](https://github.com/ImUpXuu/SIWX)） | Windows 端底层基线（`v5.13.1`），提供只读微信数据读取、解密与导出后端及原始界面壳；鱼说在此基础上重构监听/日历交互、切页缓存并接入案件中心。 |
 | **Joey (`wang2032`)** 及贡献者 | [`wang2032/wechat-macos-reverse`](https://github.com/wang2032/wechat-macos-reverse) | macOS 端随包微信只读组件与取密钥钩子（`wxhook.dylib`、`wxq`、`wxdec`、`wxr` 核心，上游提交 `2dd6f89...`）。按 MIT 许可仅裁剪集成只读链路，未包含发送或自动回复等写操作；本地改动见包内 `Yushuo-Source/wechat/README.md`。 |
 | **法穿团队（`Lawyer-ray` / HuangSong）** | [`FachuanHybridSystem`](https://github.com/Lawyer-ray/FachuanHybridSystem) | 「案件中心」的业务模型与办案流程参考来源（19 种诉讼阶段、案件链追溯、收款冲抵、诉讼费核对、LPR 分段计息、重要日期、卷内目录/合并 PDF 与文书人工核对归档思路）。具体逐文件对照见 [归属声明](./ATTRIBUTION.md)。该项目适用 MIT + 附加限制条款（Source-Available），鱼说纯前端独立重写，未拷贝源码或私有数据。 |
-| **国家行政法规库** | [《诉讼费用交纳办法》（LawID=1555）](https://xzfg.moj.gov.cn/front/law/detail?LawID=1555) | 诉讼费核对模块依据第 13 至 18 条列示财产案件受理费、保全费（上限 5,000 元）、执行费分档及减半提示规则。 |
-| **中国银行** | [LPR 历史报价](https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html) | 内置 2019-08-20 至 2025-05-20 共 15 个 LPR 变动节点（1 年期与 5 年期以上），支持导入后续 JSON 节点。 |
-| **Hopding 及 `pdf-lib` 贡献者** | [`pdf-lib` `1.17.1`](https://github.com/Hopding/pdf-lib) | 双端本地离线合并 PDF 与页数统计。按 MIT 许可随包提供，许可证见 `vendor/pdf-lib-LICENSE.md`。 |
-| **Mozilla `pdf.js` 团队**及贡献者 | [`pdf.js` `4.10.38`](https://github.com/mozilla/pdf.js) | 浏览器端电子版 PDF 正文提取与扫描件 PDF 渲染为压缩 JPEG。按 Apache-2.0 许可随包提供，许可证见 `vendor/pdfjs-LICENSE.txt`。 |
-| **Vue、Flask / Pallets、zstd 等开源团队** | 各自上游项目 | 提供 Windows 前端渲染框架、后端服务与数据解压能力，分别遵循随包附带的各自开源许可。 |
 
 感谢所有上游作者、维护者和贡献者。使用或二次分发本项目时，请一并保留相关版权声明、许可证和来源说明。完整逐文件对照见 [ATTRIBUTION.md](./ATTRIBUTION.md)。
