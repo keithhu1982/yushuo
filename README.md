@@ -10,8 +10,8 @@
 
 | 平台 | 文件 | 大小 | 构建号 | SHA-256 |
 | --- | --- | ---: | --- | --- |
-| Windows | `yushuo-win.zip` | 20,419,292 字节 | `v3.4` / `2026123102` | `447abca3a42c4d7ea11f0e5d8acd4435ef89ff39fc31569056451c075e018b02` |
-| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,965,250 字节 | `3.4.0` / `2026123102` | `a8fc6af6571ba37fff73b480f55524e5eb1736c82d538ea93abda6e9a62241b5` |
+| Windows | `yushuo-win.zip` | 20,419,754 字节 | `v3.4` / `2026123102` | `d7d0ceba3c409e6dc0db8175a9427e0188169be8d5429c6b966422e905aabbde` |
+| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,965,779 字节 | `3.4.0` / `2026123102` | `f20e7b3864488f9730a5f1d573445b79fb39cf7d03f1147047608a8f8f513aaf` |
 
 ## 主要功能
 
@@ -23,24 +23,18 @@
 - **多选会话分析与年报统计**：支持多选会话并按时段分析（每会话最多读取 50,000 条，字数不限；超过 60,000 字仅省略预览中段，发送、复制与导出保留全文）；统计与年报按本地日历年过滤并先合并同日消息，区分「我的活跃天数」「全站最长连续」与「与 TA 连聊/互动」。
 - **全 AI 账户兼容**：支持 Antigravity、Codex、DeepSeek / DeepSeek Harness、豆包（火山方舟 Ark）、智谱 GLM-4V、通义千问 VL、OpenAI、Ollama 及自定义 OpenAI 兼容接口。
 
-## 出处、参考资料与开源致谢
+## 出处、文件对照与开源致谢
 
-### 上游项目与只读钩子
+完整的逐文件对照表、上游提交号、本地改动与许可说明见 **[ATTRIBUTION.md](./ATTRIBUTION.md)**。核心出处汇总如下：
 
-- **[StoriesInWX / SIWX](https://github.com/245678000000/stories-in-wx)**（Windows 底层基线 `v5.13.1`，应用内免责声明亦引用 [ImUpXuu/SIWX](https://github.com/ImUpXuu/SIWX)）：提供 Windows 端后端、只读微信数据读取/解密/导出框架与原始 UI 壳。
-- **[wang2032/wechat-macos-reverse](https://github.com/wang2032/wechat-macos-reverse)**（MIT 许可，上游提交 `2dd6f894692248c8c24e2af419b9a84d2a5e2a85`，Copyright (c) 2026 Joey (wang2032)）：macOS 端裁剪集成了该项目的只读链路，包含 `wxhook.dylib`（取密钥钩子）、`wxq`（只读 SQLCipher 查询）、`wxdec`（整库解密）、`wxr.config/wx/core` 与离线导出建库；未包含发送 agent、sendapi、MCP、OpenClaw 集成、自动回复或朋友圈写入等写操作。本地修改见包内 `Yushuo-Source/wechat/README.md`（惰性加载 `libzstd`、改用标准库校验解密结果、去掉账号目录末尾 `_<hash>` 后缀、仅编译只读组件并新增 `bridge/` 诊断与桥接层）。
-
-### 业务设计参考与法规数据
-
-- **[法穿SI Copilot（Lawyer-ray/FachuanHybridSystem）](https://github.com/Lawyer-ray/FachuanHybridSystem)**：「案件中心」的办案能力设计参考了该项目的思路，包括 19 种诉讼阶段、案件链追溯（一审→二审→再审→执行）、收款跟踪、重要日期提醒、诉讼费核对、LPR 分段计息、归档封面/目录/合并 PDF，以及「不向法院自动提交，仅做辅助准备与人工核对」原则。鱼说以纯前端独立模块（`cases_store.json`）重新实现，不含该项目私有数据。
-- **[《诉讼费用交纳办法》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1555)**（国家行政法规库）：诉讼费核对模块依据第 13 至 18 条列示财产案件受理费、保全费（上限 5,000 元）、执行费分档及减半规则（多种减半条件叠加仅减一次并提示复核）。
-- **[中国银行 LPR 历史报价](https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html)**：内置 2019-08-20 至 2025-05-20 共 15 个变动节点（1 年期与 5 年期以上），计算采用含起不含止、分段四舍五入至分，并支持导入后续利率 JSON。
-
-### 随包离线开源库
-
-- **`pdf-lib` `1.17.1`**（MIT 许可，随包附 `pdf-lib-LICENSE.md`）：离线合并 PDF 与页数统计。
-- **`pdf.js` (`pdfjs-dist`) `4.10.38`**（Apache-2.0 许可，随包附 `pdfjs-LICENSE.txt`）：浏览器端电子版 PDF 文字提取与扫描件 PDF 渲染为 JPEG。
-- **Windows 后端运行依赖**（随包 `dist-info/licenses/`）：Flask 3.1.3、Werkzeug 3.1.9、Click 8.5.1、ItsDangerous 2.2.0、MarkupSafe 3.0.4、psutil、pycryptodome、zstandard、pilk、openpyxl 等。可选的本机桥接旧版 `.doc` / PDF 文字层检测依赖用户本机 Python 3.10+、`olefile` 与 `PyMuPDF`。
+| 鱼说部分 | 参考 / 集成来源 | 关键对应文件 / 组件 | 许可与方式 |
+| --- | --- | --- | --- |
+| Windows 底层后端与原始界面壳 | [`245678000000/stories-in-wx`](https://github.com/245678000000/stories-in-wx) `v5.13.1`（免责声明另引 [`ImUpXuu/SIWX`](https://github.com/ImUpXuu/SIWX)） | `siwx-backend.exe`、`ui/app.js`、`ui/pages/{chat,contacts,sns,fav,stats,daily,export,...}` | 基线集成，143 个二进制未改动 |
+| macOS 取密钥钩子与只读微信组件 | [`wang2032/wechat-macos-reverse`](https://github.com/wang2032/wechat-macos-reverse)（提交 `2dd6f89...`） | `tools/wxhook_dylib.c` → `wxhook.dylib`、`wxq`、`wxdec`、`src/wxr/{config,core,wx,zstd}.py`、`pipeline/{export,build_export}.py` | MIT；仅裁剪集成只读链路，不含任何写操作 |
+| 「案件中心」办案模型与流程设计 | [`Lawyer-ray/FachuanHybridSystem`](https://github.com/Lawyer-ray/FachuanHybridSystem)（法穿SI Copilot） | `cases_core.js` / `cases.js` / `cases_calendar.js` / `cases_pdf_merge.js` / `cases_doc_ai.js` ↔ `case_chain_service.py`、`stage_tree.py`、`litigation_fee_calculator_service.py`、`interest_calculator.py`、`rate_service.py`、`contract_payment_service.py`、`case_material_archive_service.py`、`court_sms_document_intake.py` | MIT + 附加限制条款（Source-Available）；仅参考业务思路，纯前端独立重写，未拷贝源码或私有数据 |
+| 诉讼费分档与减半规则 | [《诉讼费用交纳办法》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1555)（LawID=1555，第 13–18 条） | `cases_core.js`（`calcCourtFee`） | 官方行政法规 |
+| LPR 历史报价（15 节点） | [中国银行 LPR 历史报价](https://www.boc.cn/fimarkets/lilv/fd32/201310/t20131031_2591219.html) | `cases_core.js`（`LPR_HISTORY`、`calcLprSegments`） | 公开历史报价（2019-08-20 至 2025-05-20） |
+| 离线 PDF 合并 / 渲染与解析 | `pdf-lib 1.17.1`、`pdf.js 4.10.38` | `vendor/pdf-lib.min.js`、`vendor/pdf.min.js`、`vendor/pdf.worker.min.js` | MIT / Apache-2.0（许可证随包） |
 
 ## 使用方法
 
