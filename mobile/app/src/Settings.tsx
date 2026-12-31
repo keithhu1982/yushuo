@@ -1,4 +1,5 @@
 import React from "react";
+import { AiSettings } from "./ai/Recognition";
 import { SoundSetting } from "./calendar/Calendar";
 import { modes, type Mode } from "./theme";
 import { Page, Card, Choices, Label, layout } from "./ui";
@@ -17,6 +18,7 @@ export function Settings({
         <Choices items={modes} value={mode} onChange={change} />
         <SoundSetting />
       </Card>
+      <AiSettings />
       <Card>
         <Label style={layout.heading}>关于鱼说</Label>
         <Label muted>移动工作台 · 1.0.0</Label>

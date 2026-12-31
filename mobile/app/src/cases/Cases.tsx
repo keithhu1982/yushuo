@@ -39,6 +39,7 @@ import {
   type Section,
 } from "./Editors";
 import { CourtFee, Lpr } from "./Calculators";
+import { Recognition } from "../ai/Recognition";
 
 const labels = {
   overdue: "逾期",
@@ -55,6 +56,7 @@ type Screen =
   | "entry"
   | "lpr"
   | "fee"
+  | "recognize"
   | "import"
   | "deadlines"
   | "payments";
@@ -140,6 +142,7 @@ export function Cases() {
     return (
       <EntryEditor {...props} section={section} caseId={record.id} id={entry} />
     );
+  if (screen === "recognize") return <Recognition {...props} />;
   if (screen === "fee") return <CourtFee go={list} />;
   if (screen === "lpr")
     return (
@@ -235,6 +238,7 @@ export function Cases() {
                   {s.cases.length} 件
                 </Label>
               </View>
+              <Button label="识别归档" onPress={() => show("recognize")} />
               <Button
                 label="＋ 新建案件"
                 kind="main"
