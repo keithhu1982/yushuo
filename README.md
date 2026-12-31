@@ -10,8 +10,8 @@
 
 | 平台 | 文件 | 大小 | 构建号 | SHA-256 |
 | --- | --- | ---: | --- | --- |
-| Windows | `鱼说-win.zip` | 20,411,360 字节 | `2026123012` | `02147f0d8422e7fc392e8a6ad2cf361b26710e1fa4b541b3cdace0775a9af19d` |
-| macOS (Apple Silicon) | `鱼说-mac.zip` | 47,087,323 字节 | `3.3.0` / `2026123012` | `358fe9ddc903586b482483f94e2749f33eae0a35f92eee3efb24c2c0303aceb3` |
+| Windows | `yushuo-win.zip` | 20,411,360 字节 | `2026123012` | `02147f0d8422e7fc392e8a6ad2cf361b26710e1fa4b541b3cdace0775a9af19d` |
+| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,087,323 字节 | `3.3.0` / `2026123012` | `358fe9ddc903586b482483f94e2749f33eae0a35f92eee3efb24c2c0303aceb3` |
 
 ## 当前功能进度
 
@@ -26,7 +26,7 @@
 
 ### Windows
 
-1. 完整解压 `鱼说-win.zip`，保留同目录的 `siwx-backend` 文件夹。
+1. 完整解压 `yushuo-win.zip`，保留同目录的 `siwx-backend` 文件夹。
 2. 双击 `启动鱼说.cmd` 打开（会自动挂载局部桥接并在本机装有 Python 3.10+ 时自动管理视觉 API 代理，不修改系统或用户 `PATH`）。
 3. 案件数据可通过 `cases_store.json` 导入导出或与 Mac 版互换。
 
@@ -36,7 +36,7 @@
 
 完整启用新版保存回执、原生 PDF 导出与 A4 打印，请在 Apple Silicon Mac 上：
 
-1. 备份原有数据后解压 `鱼说-mac.zip`。
+1. 备份原有数据后解压 `yushuo-mac.zip`。
 2. 确认已安装 Xcode 命令行工具，进入 `Yushuo-Source` 执行：
    ```bash
    ./build.command

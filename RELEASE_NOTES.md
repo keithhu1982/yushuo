@@ -6,8 +6,8 @@
 
 | 平台 | 文件 | 大小 | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows | `鱼说-win.zip` | 20,411,360 字节 | `02147f0d8422e7fc392e8a6ad2cf361b26710e1fa4b541b3cdace0775a9af19d` |
-| macOS (Apple Silicon) | `鱼说-mac.zip` | 47,087,323 字节 | `358fe9ddc903586b482483f94e2749f33eae0a35f92eee3efb24c2c0303aceb3` |
+| Windows | `yushuo-win.zip` | 20,411,360 字节 | `02147f0d8422e7fc392e8a6ad2cf361b26710e1fa4b541b3cdace0775a9af19d` |
+| macOS (Apple Silicon) | `yushuo-mac.zip` | 47,087,323 字节 | `358fe9ddc903586b482483f94e2749f33eae0a35f92eee3efb24c2c0303aceb3` |
 
 ### 主要更新
 
